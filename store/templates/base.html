@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flipkart Clone</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <a href="{% url 'home' %}">Flipkart</a>
+    </div>
+
+    <div class="search">
+        <form method="GET" action="{% url 'home' %}">
+            <input type="text" name="q" placeholder="Search products...">
+        </form>
+    </div>
+
+    <div class="nav-links">
+
+        <!-- Login Dropdown -->
+        <div class="dropdown">
+            {% if user.is_authenticated %}
+                <button class="dropbtn">{{ user.username }}</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'profile' %}">My Profile</a>
+                    <a href="{% url 'orders' %}">Orders</a>
+                    <a href="{% url 'wishlist' %}">Wishlist</a>
+                    <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" style="background:none;border:none;padding:8px;width:100%;text-align:left;cursor:pointer;">
+        Logout
+    </button>
+</form>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" class="dropbtn">Login</a>
+            {% endif %}
+        </div>
+
+        <!-- Cart -->
+        <a href="{% url 'cart' %}" class="cart">
+            🛒 Cart 
+            <span class="cart-count">
+                {% if user.is_authenticated %}
+                    {{ user.cart_set.count }}
+                {% else %}
+                    0
+                {% endif %}
+            </span>
+        </a>
+
+    </div>
+</div>
+
+<!-- CATEGORY MENU -->
+<div class="menu">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'mobiles' %}">Mobiles</a>
+    <a href="{% url 'fashion' %}">Fashion</a>
+    <a href="{% url 'electronics' %}">Electronics</a>
+    <a href="{% url 'beauty' %}">Beauty</a>
+    <a href="{% url 'appliances' %}">Appliances</a>
+</div>
+
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+<div style="max-width:400px;margin:50px auto;background:white;padding:30px;border-radius:5px;">
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="padding:8px 15px;background:#2874f0;color:white;border:none;">
+            Login
+        </button>
+    </form>
+</div>
